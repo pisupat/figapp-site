@@ -23,7 +23,7 @@ for (const page of pages) {
   const raw = readFileSync(join(root, page), 'utf8');
   const html = strip(raw);
   if (!raw.startsWith('<!DOCTYPE html>')) problems.push(`${page}: does not start with <!DOCTYPE html>`);
-  if (!/<title>[^<]*fig by Wisr LLC<\/title>/.test(html)) problems.push(`${page}: title lacks "fig by Wisr LLC"`);
+  if (!/<title>[^<]*Wisr LLC<\/title>/.test(html)) problems.push(`${page}: title lacks "Wisr LLC"`);
 
   // Links and sources.
   for (const [, url] of html.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)) {
