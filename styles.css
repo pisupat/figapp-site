@@ -103,3 +103,4 @@ main { display: block; }
 .site-footer a { color: var(--dim); }
 .site-footer a:hover { color: var(--accent); }
 .after-cards { margin-top: 1rem; }
+.section ul { padding-left: 1.25rem; } .section li { margin-bottom: .375rem; }
