@@ -1,0 +1,104 @@
+/* figapp.co: one stylesheet for every page. Colors are fig's Mission (plum) theme, light and dark by the system. */
+:root {
+  color-scheme: light dark;
+  --bg: #FFFFFF;
+  --surface-2: #F6F7F9;
+  --text: #15171C;
+  --dim: #5D6470;
+  --border: #E4E6EB;
+  --accent: #8840B0;
+  --accent-soft: #F3EAF9;
+  --highlight: #B08A2E;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wide: 1080px;
+  --narrow: 720px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1115;
+    --surface-2: #161921;
+    --text: #E6E8EC;
+    --dim: #98A0AC;
+    --border: #242832;
+    --accent: #C99BF0;
+    --accent-soft: #3A1F57;
+    --highlight: #E3B957;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--font);
+  overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem 1rem; z-index: 1; }
+
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1.25rem; }
+.wrap[data-width="narrow"] { max-width: var(--narrow); }
+
+/* Header and nav */
+.site-header { border-bottom: 1px solid var(--border); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 1.5rem; padding-top: .875rem; padding-bottom: .875rem;
+}
+.brand { display: flex; align-items: center; gap: .625rem; text-decoration: none; color: var(--text); }
+.brand img { width: 63px; height: 32px; }
+.brand span { font-size: .875rem; color: var(--dim); }
+.nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.nav a { color: var(--text); text-decoration: none; font-size: .9375rem; padding: .25rem 0; }
+.nav a:hover { color: var(--accent); }
+.nav a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--highlight); }
+
+/* Type */
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5rem; }
+h1 { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(1.25rem, 1.05rem + .9vw, 1.625rem); }
+h3 { font-size: 1.0625rem; }
+p { margin: 0 0 1rem; }
+.lead { font-size: 1.1875rem; color: var(--dim); max-width: 40rem; }
+.kicker { font-size: .8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 0 0 .25rem; }
+.muted { color: var(--dim); }
+
+/* Sections */
+main { display: block; }
+.section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: 0; }
+.section[data-tone="hero"] { padding: 4rem 0 3.5rem; }
+.section > .wrap > h2::before {
+  content: ""; display: inline-block; width: 4px; height: .9em; margin-right: .5rem;
+  background: var(--highlight); border-radius: 2px; vertical-align: -.08em;
+}
+
+/* Cards: the one card component */
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: 1.25rem; }
+.card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+.card p { margin: 0; color: var(--dim); }
+.card[data-variant="accent"] { background: var(--accent-soft); border-color: transparent; }
+
+/* Note */
+.note { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 1rem 1.25rem; border-radius: 0 12px 12px 0; }
+.note p:last-child { margin-bottom: 0; }
+
+/* Long-form pages */
+.doc { padding: 3rem 0; }
+.doc h2 { margin-top: 2.25rem; }
+.doc ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+.doc li { margin-bottom: .375rem; }
+.doc .meta { color: var(--dim); font-size: .9375rem; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: .875rem; color: var(--dim); }
+.site-footer p { margin: 0 0 .5rem; }
+.site-footer a { color: var(--dim); }
+.site-footer a:hover { color: var(--accent); }
