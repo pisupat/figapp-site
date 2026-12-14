@@ -102,3 +102,4 @@ main { display: block; }
 .site-footer p { margin: 0 0 .5rem; }
 .site-footer a { color: var(--dim); }
 .site-footer a:hover { color: var(--accent); }
+.after-cards { margin-top: 1rem; }
